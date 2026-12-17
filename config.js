@@ -96,9 +96,9 @@ window.INVITE_CONFIG = {
   },
 
   audio: {
-    // Optional: place your nasheed file in assets/audio/ (e.g. "assets/audio/nasheed.mp3").
+    // Optional: place your nasheed file in the root or assets/audio/ (e.g. "background-music.mp3").
     // Leave "" for no audio (no sound plays and the mute button stays hidden).
-    nasheedSrc: "assets/audio/background-music.mp3",
+    nasheedSrc: "background-music.mp3",
     volume: 0.45
   }
 };
