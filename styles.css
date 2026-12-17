@@ -1,0 +1,1576 @@
+/* ==========================================================================
+   Emerald Garden Nikah — Mobile-First Stylesheet (320px to Desktop)
+   Palette:
+     Emerald      #0E4D40
+     Ivory        #F8F4E9
+     Antique Gold #B99A5B
+     Blush        #E7C3B5
+   ========================================================================== */
+
+:root {
+  --emerald: #0E4D40;
+  --emerald-deep: #09362D;
+  --emerald-soft: #166252;
+  --ivory: #F8F4E9;
+  --ivory-pure: #FCF9F2;
+  --gold: #B99A5B;
+  --gold-bright: #D4B878;
+  --gold-soft: rgba(185, 154, 91, 0.35);
+  --blush: #E7C3B5;
+  --blush-soft: rgba(231, 195, 181, 0.22);
+  --ink: #17352E;
+  --ink-muted: #46615A;
+
+  --font-arabic: "Amiri", "Traditional Arabic", serif;
+  --font-heading: "Playfair Display", Georgia, serif;
+  --font-timer: "Cinzel", "Playfair Display", Georgia, serif;
+  --font-body: "Nunito Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --shadow-card: 0 12px 28px rgba(7, 36, 30, 0.24);
+  --radius-arch-top: 50% 50% 18px 18px / 76px 76px 18px 18px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--emerald);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Crect x='18' y='18' width='28' height='28' fill='none' stroke='%23B99A5B' stroke-width='0.8' opacity='0.14'/%3E%3Crect x='18' y='18' width='28' height='28' transform='rotate(45 32 32)' fill='none' stroke='%23B99A5B' stroke-width='0.8' opacity='0.14'/%3E%3Ccircle cx='32' cy='32' r='3' fill='none' stroke='%23E7C3B5' stroke-width='0.7' opacity='0.14'/%3E%3C/svg%3E");
+  color: var(--ivory);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+body.is-locked {
+  overflow: hidden;
+  height: 100vh;
+  height: 100dvh;
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 1000;
+  padding: 0.7rem 1rem;
+  background: var(--ivory);
+  color: var(--emerald-deep);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 0.75rem;
+  top: 0.75rem;
+  border-radius: 6px;
+}
+
+/* ==========================================================================
+   Persistent Audio Mute Button
+   ========================================================================== */
+.mute-btn {
+  position: fixed;
+  top: 0.85rem;
+  right: 0.85rem;
+  z-index: 120;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.85rem;
+  border: 1.5px solid var(--gold);
+  border-radius: 999px;
+  background: var(--emerald-deep);
+  color: var(--ivory);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.mute-btn:hover,
+.mute-btn:focus-visible {
+  background: var(--emerald-soft);
+  outline: 2px solid var(--gold-bright);
+  outline-offset: 2px;
+}
+
+.mute-btn:active {
+  transform: scale(0.96);
+}
+
+.mute-btn__icon {
+  display: inline-flex;
+  color: var(--gold-bright);
+}
+
+/* ==========================================================================
+   1. OPENING: Carved Lattice Archway
+   ========================================================================== */
+.opening-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(5rem, 16dvh, 9rem) 1rem 3.5rem;
+  background: radial-gradient(circle at 50% 42%, #135c4d 0%, #082f27 82%);
+  transition: opacity 0.55s ease, visibility 0.55s ease;
+}
+
+.opening-overlay.is-dismissed {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.opening-doors {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  pointer-events: none;
+}
+
+.svg-defs {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.arch-door {
+  width: 50%;
+  height: 100%;
+  background-color: #082F27;
+  transition: transform 0.9s cubic-bezier(0.22, 0.61, 0.36, 1);
+  will-change: transform;
+}
+
+.arch-door--left {
+  border-right: 1px solid rgba(185, 154, 91, 0.38);
+  background-image:
+    radial-gradient(circle at 100% 54%, rgba(22, 102, 84, 0.62) 0%, rgba(14, 77, 64, 0.38) 46%, rgba(6, 33, 27, 0.9) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Crect x='14' y='14' width='28' height='28' fill='none' stroke='%23B99A5B' stroke-width='0.9' opacity='0.22'/%3E%3Crect x='14' y='14' width='28' height='28' transform='rotate(45 28 28)' fill='none' stroke='%23D4B878' stroke-width='0.9' opacity='0.22'/%3E%3Ccircle cx='28' cy='28' r='4.5' fill='none' stroke='%23E7C3B5' stroke-width='0.8' opacity='0.2'/%3E%3Ccircle cx='0' cy='0' r='1.8' fill='%23D4B878' opacity='0.2'/%3E%3Ccircle cx='56' cy='0' r='1.8' fill='%23D4B878' opacity='0.2'/%3E%3Ccircle cx='0' cy='56' r='1.8' fill='%23D4B878' opacity='0.2'/%3E%3Ccircle cx='56' cy='56' r='1.8' fill='%23D4B878' opacity='0.2'/%3E%3C/svg%3E");
+}
+
+.arch-door--right {
+  border-left: 1px solid rgba(185, 154, 91, 0.38);
+  background-image:
+    radial-gradient(circle at 0% 54%, rgba(22, 102, 84, 0.62) 0%, rgba(14, 77, 64, 0.38) 46%, rgba(6, 33, 27, 0.9) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Crect x='14' y='14' width='28' height='28' fill='none' stroke='%23B99A5B' stroke-width='0.9' opacity='0.22'/%3E%3Crect x='14' y='14' width='28' height='28' transform='rotate(45 28 28)' fill='none' stroke='%23D4B878' stroke-width='0.9' opacity='0.22'/%3E%3Ccircle cx='28' cy='28' r='4.5' fill='none' stroke='%23E7C3B5' stroke-width='0.8' opacity='0.2'/%3E%3Ccircle cx='0' cy='0' r='1.8' fill='%23D4B878' opacity='0.2'/%3E%3Ccircle cx='56' cy='0' r='1.8' fill='%23D4B878' opacity='0.2'/%3E%3Ccircle cx='0' cy='56' r='1.8' fill='%23D4B878' opacity='0.2'/%3E%3Ccircle cx='56' cy='56' r='1.8' fill='%23D4B878' opacity='0.2'/%3E%3C/svg%3E");
+}
+
+.opening-overlay.is-opening .arch-door--left {
+  transform: translate3d(-102%, 0, 0);
+}
+
+.opening-overlay.is-opening .arch-door--right {
+  transform: translate3d(102%, 0, 0);
+}
+
+.arch-door__frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Fine outer & bottom antique-gold border frame on the doors */
+.arch-door__border {
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  pointer-events: none;
+  border-bottom: 1.5px solid rgba(185, 154, 91, 0.5);
+}
+
+.arch-door__border--left {
+  left: 12px;
+  right: 0;
+  border-left: 1.5px solid rgba(185, 154, 91, 0.5);
+}
+
+.arch-door__border--right {
+  left: 0;
+  right: 12px;
+  border-right: 1.5px solid rgba(185, 154, 91, 0.5);
+}
+
+.arch-canopy {
+  position: relative;
+  width: 100%;
+  height: clamp(200px, 54vw, 360px);
+}
+
+@media (max-height: 620px) {
+  .arch-canopy {
+    height: clamp(180px, 43vh, 320px);
+  }
+}
+
+/* Dense geometric eight-point star jali lattice clipped strictly inside SVG for all mobile & desktop browsers */
+.arch-spandrel-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.arch-door__cusp {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Hanging Mughal glowing lanterns anchored along the gold arch shoulders */
+.door-lantern {
+  position: absolute;
+  z-index: 2;
+  width: clamp(28px, 7.2vw, 46px);
+  height: auto;
+  pointer-events: none;
+}
+
+.door-lantern--left-outer {
+  left: 4%;
+  top: 72%;
+}
+
+.door-lantern--left-inner {
+  left: 22%;
+  top: 52%;
+}
+
+.door-lantern--right-inner {
+  right: 22%;
+  top: 52%;
+}
+
+.door-lantern--right-outer {
+  right: 4%;
+  top: 72%;
+}
+
+/* Top center Hilal crescent & star pendant (splits cleanly on center seam) */
+.door-pendant {
+  position: absolute;
+  top: 3%;
+  z-index: 2;
+  width: clamp(46px, 12vw, 68px);
+  height: auto;
+  pointer-events: none;
+}
+
+.door-pendant--left {
+  right: 0;
+}
+
+.door-pendant--right {
+  left: 0;
+}
+
+/* Centered bottom Islamic arabesque flourish */
+.door-center-flourish {
+  position: absolute;
+  bottom: 20px;
+  z-index: 2;
+  width: clamp(110px, 32vw, 180px);
+  height: auto;
+  pointer-events: none;
+}
+
+.door-center-flourish--left {
+  right: 0;
+}
+
+.door-center-flourish--right {
+  left: 0;
+}
+
+.opening-center {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-width: min(76vw, 316px);
+  display: flex;
+  justify-content: center;
+  transition: opacity 0.38s ease, transform 0.38s ease;
+}
+
+.opening-overlay.is-opening .opening-center {
+  opacity: 0;
+  transform: scale(0.95);
+}
+
+.opening-seal {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 320 / 250;
+  padding: 25% 13% 11%;
+  border: 0;
+  background: transparent;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.44));
+  color: var(--ivory);
+  text-align: center;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.22rem;
+  font-family: var(--font-body);
+  will-change: transform, filter;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), filter 0.28s ease;
+}
+
+.seal-arch-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.seal-arch-outer {
+  transition: stroke 0.25s ease, stroke-width 0.25s ease;
+}
+
+.opening-seal:focus {
+  outline: none;
+}
+
+.opening-seal:hover,
+.opening-seal:focus-visible {
+  transform: translateY(-7px) scale(1.018);
+  filter: drop-shadow(0 24px 36px rgba(0, 0, 0, 0.58))
+    drop-shadow(0 0 18px rgba(243, 223, 168, 0.44));
+  outline: none;
+}
+
+.opening-seal:active {
+  transform: translateY(-3px) scale(0.992);
+  filter: drop-shadow(0 16px 26px rgba(0, 0, 0, 0.5))
+    drop-shadow(0 0 22px rgba(243, 223, 168, 0.58));
+}
+
+.opening-seal:hover .seal-arch-outer,
+.opening-seal:focus-visible .seal-arch-outer,
+.opening-seal:active .seal-arch-outer {
+  stroke: #FAF0CA;
+  stroke-width: 2.8;
+}
+
+.opening-kicker,
+.opening-title,
+.opening-cta {
+  position: relative;
+  z-index: 1;
+}
+
+.opening-kicker {
+  max-width: 100%;
+  white-space: nowrap;
+  font-size: clamp(0.48rem, 2vw, 0.62rem);
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  color: var(--blush);
+  text-transform: uppercase;
+}
+
+.opening-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(1.25rem, 5vw, 1.72rem);
+  font-weight: 600;
+  line-height: 1.18;
+  color: var(--ivory);
+}
+
+.opening-cta {
+  position: relative;
+  margin-top: 0.68rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.42rem;
+  padding: 0.54rem 1.25rem;
+  border: 1.5px solid #FFFDF7;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #FFFDF7 0%, #F5E5BD 45%, #E4C47C 100%);
+  color: #072B23;
+  font-size: clamp(0.78rem, 3.1vw, 0.88rem);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  box-shadow:
+    0 6px 18px rgba(0, 0, 0, 0.42),
+    0 0 18px rgba(243, 223, 168, 0.42);
+  animation: ctaFloat 2.6s ease-in-out infinite;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.opening-seal:hover .opening-cta,
+.opening-seal:focus-visible .opening-cta {
+  box-shadow:
+    0 8px 22px rgba(0, 0, 0, 0.48),
+    0 0 24px rgba(248, 234, 192, 0.65);
+}
+
+.opening-cta__shine {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.opening-cta__shine::before {
+  content: "";
+  position: absolute;
+  top: -20%;
+  left: -45%;
+  width: 38%;
+  height: 140%;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.72) 50%,
+    transparent 100%
+  );
+  transform: skewX(-18deg);
+  animation: ctaShimmerSweep 2.8s ease-in-out infinite;
+}
+
+.opening-cta::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(250, 240, 202, 0.82);
+  pointer-events: none;
+  animation: ctaPulse 2s ease-out infinite;
+}
+
+.opening-cta__star,
+.opening-cta__label,
+.opening-cta__arrow {
+  position: relative;
+  z-index: 1;
+}
+
+.opening-cta__star {
+  flex-shrink: 0;
+  color: #0E4D40;
+}
+
+.opening-cta__arrow {
+  flex-shrink: 0;
+  animation: arrowNudge 1.35s ease-in-out infinite;
+}
+
+@keyframes ctaFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2.5px);
+  }
+}
+
+@keyframes ctaShimmerSweep {
+  0%, 35% {
+    left: -45%;
+  }
+  70%, 100% {
+    left: 120%;
+  }
+}
+
+@keyframes ctaPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.86;
+  }
+  100% {
+    transform: scale(1.14, 1.34);
+    opacity: 0;
+  }
+}
+
+@keyframes arrowNudge {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(3.5px);
+  }
+}
+
+/* ==========================================================================
+   Main Flow Container & Lantern Canopy
+   ========================================================================== */
+.invite-main {
+  position: relative;
+  width: 100%;
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 0 0.75rem 3rem;
+}
+
+.lantern-canopy {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 0 0.5rem;
+  margin-bottom: -1rem;
+  pointer-events: none;
+}
+
+.invite-section {
+  margin-top: 1.5rem;
+}
+
+/* Shared Card & Plaque Surfaces (Square-Cornered Cards) */
+.pointed-card {
+  position: relative;
+  background: var(--ivory);
+  color: var(--ink);
+  border: 1.5px solid var(--gold);
+  border-radius: 6px;
+  padding: 2rem 1.2rem 1.85rem;
+  text-align: center;
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.pointed-card::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(185, 154, 91, 0.45);
+  border-radius: 3px;
+  pointer-events: none;
+}
+
+/* Only the Couple card keeps the arched top silhouette */
+.couple-card {
+  border-radius: var(--radius-arch-top);
+  padding-top: 2.65rem;
+}
+
+.couple-card::before {
+  border-radius: inherit;
+}
+
+.arch-plaque {
+  position: relative;
+  border: 1.5px solid var(--gold);
+  border-radius: 6px;
+  padding: 2rem 1.15rem;
+  text-align: center;
+  box-shadow: var(--shadow-card);
+}
+
+.arch-plaque--emerald {
+  background: linear-gradient(180deg, #0b4136 0%, #09352c 100%);
+  color: var(--ivory);
+}
+
+.arch-plaque--emerald::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(185, 154, 91, 0.35);
+  border-radius: 3px;
+  pointer-events: none;
+}
+
+/* Typography Helpers */
+.section-kicker {
+  margin: 0 0 0.45rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--emerald-soft);
+}
+
+.section-kicker--light {
+  color: var(--blush);
+}
+
+.section-kicker--gold {
+  color: var(--gold-bright);
+}
+
+.section-title {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-heading);
+  font-size: clamp(1.45rem, 5vw, 2rem);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--emerald);
+}
+
+.section-title--light {
+  color: var(--ivory);
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 1.1rem;
+}
+
+.orn-line {
+  display: inline-block;
+  flex: 1;
+  max-width: 72px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+/* ==========================================================================
+   Arabic Text (RTL, Amiri, Still & Unbroken — Never Animated Per-Letter)
+   ========================================================================== */
+.arabic-text {
+  direction: rtl;
+  unicode-bidi: isolate;
+  font-family: var(--font-arabic);
+  font-weight: 700;
+  text-align: center;
+  margin: 0;
+  animation: none !important;
+  transition: none !important;
+}
+
+.arabic-bismillah {
+  font-size: clamp(1.75rem, 6.2vw, 2.55rem);
+  line-height: 1.85;
+  color: var(--ivory-pure);
+}
+
+.arabic-quran {
+  font-size: clamp(1.35rem, 4.8vw, 1.9rem);
+  line-height: 2.1;
+  color: var(--emerald);
+  margin: 0.85rem 0;
+}
+
+.arabic-dua {
+  font-size: clamp(1.5rem, 5.2vw, 2.1rem);
+  line-height: 1.95;
+  color: var(--ivory-pure);
+  margin: 0.65rem 0;
+}
+
+/* ==========================================================================
+   2. BISMILLAH
+   ========================================================================== */
+.bismillah-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  margin-bottom: 0.85rem;
+}
+
+.bismillah-subtitle {
+  margin: 0.45rem 0 0;
+  font-size: 0.9rem;
+  color: var(--blush);
+}
+
+/* ==========================================================================
+   3. QURAN VERSE (Ar-Rum 30:21)
+   ========================================================================== */
+.card-floral-corner {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  pointer-events: none;
+}
+
+.quran-slot-note {
+  margin: 0.65rem auto;
+  max-width: 36ch;
+  padding: 0.65rem 0.9rem;
+  border: 1px dashed var(--gold);
+  border-radius: 10px;
+  background: rgba(185, 154, 91, 0.08);
+  color: var(--ink-muted);
+  font-size: 0.85rem;
+}
+
+.quran-translation {
+  margin: 0.75rem auto 0;
+  max-width: 54ch;
+  font-size: 0.95rem;
+  color: var(--ink-muted);
+  font-style: italic;
+}
+
+/* ==========================================================================
+   4. COUPLE & PARENTS
+   ========================================================================== */
+.couple-block {
+  margin: 1rem 0;
+}
+
+.person-block {
+  padding: 0.35rem 0;
+}
+
+.person-name {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(1.38rem, 5vw, 2.05rem);
+  font-weight: 700;
+  color: var(--emerald);
+  line-height: 1.28;
+}
+
+.person-degree-inline {
+  font-family: var(--font-heading);
+  font-size: 0.66em;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--emerald-soft);
+  vertical-align: baseline;
+}
+
+.person-relation {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.12rem;
+  margin: 0 0 0.25rem;
+  font-size: 0.94rem;
+  color: var(--ink-muted);
+}
+
+.person-parents {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.person-honorific {
+  font-size: 0.84rem;
+  font-style: italic;
+  color: var(--ink-muted);
+}
+
+.couple-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 1rem 0;
+}
+
+.weds-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.22rem 0.95rem;
+  border: 1px solid rgba(185, 154, 91, 0.55);
+  border-radius: 999px;
+  background: rgba(185, 154, 91, 0.09);
+}
+
+.weds-dot {
+  width: 5px;
+  height: 5px;
+  transform: rotate(45deg);
+  background: var(--gold);
+}
+
+.weds-text {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--emerald);
+}
+
+.invitation-wording {
+  margin: 1rem auto 0;
+  max-width: 52ch;
+  font-size: 0.98rem;
+  color: var(--ink);
+}
+
+/* ==========================================================================
+   5. NIKAH & WALIMA CARDS + LADIES' SEATING NOTE
+   ========================================================================== */
+.events-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.15rem;
+}
+
+.event-card {
+  padding-top: 2.1rem;
+}
+
+.event-card__arch-cap {
+  margin-bottom: 0.35rem;
+}
+
+.event-card__title {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-heading);
+  font-size: 1.55rem;
+  font-weight: 600;
+  color: var(--emerald);
+}
+
+.event-card__date {
+  margin: 0;
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--ink);
+}
+
+.event-card__hijri {
+  margin: 0.25rem 0 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--emerald-soft);
+}
+
+.event-card__divider {
+  width: 64px;
+  height: 1.5px;
+  margin: 0.85rem auto;
+  background: var(--gold);
+}
+
+.event-card__time {
+  margin: 0;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.event-card__venue {
+  margin: 0.45rem 0 0;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: var(--emerald);
+}
+
+.event-card__address {
+  margin: 0.2rem 0 0;
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+}
+
+.seating-note {
+  margin-top: 1.1rem;
+  padding: 0.95rem 1.1rem;
+  border: 1px solid var(--gold);
+  border-radius: 14px;
+  background: rgba(231, 195, 181, 0.14);
+  text-align: center;
+}
+
+.seating-note__badge {
+  display: inline-block;
+  margin-bottom: 0.35rem;
+  padding: 0.18rem 0.65rem;
+  border-radius: 999px;
+  background: var(--blush);
+  color: var(--emerald-deep);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.seating-note__text {
+  margin: 0;
+  font-size: 0.93rem;
+  color: var(--ivory);
+}
+
+/* ==========================================================================
+   6. COUNTDOWN TO THE NIKAH
+   ========================================================================== */
+.countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.45rem;
+  max-width: 440px;
+  margin: 1rem auto 0;
+}
+
+.countdown-unit {
+  padding: 0.7rem 0.25rem;
+  border: 1px solid var(--gold-soft);
+  border-radius: 12px;
+  background: rgba(248, 244, 233, 0.08);
+}
+
+.countdown-value {
+  display: block;
+  font-family: var(--font-timer);
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(1.35rem, 5.2vw, 2.05rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.15;
+  color: var(--ivory-pure);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+}
+
+.countdown-label {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--blush);
+}
+
+.countdown-married {
+  margin: 1rem 0 0;
+  font-family: var(--font-heading);
+  font-size: clamp(1.4rem, 5vw, 1.9rem);
+  font-weight: 600;
+  color: var(--gold-bright);
+}
+
+/* ==========================================================================
+   5. UNVEIL OUR WEDDING DAY: Heart-Shaped Scratch Reveal
+   ========================================================================== */
+.reveal-instruction {
+  margin: 0 auto 1rem;
+  max-width: 40ch;
+  font-size: 0.94rem;
+  color: var(--ink-muted);
+}
+
+.heart-reveal-stage {
+  position: relative;
+  width: min(100%, 300px);
+  aspect-ratio: 300 / 276;
+  margin: 0 auto;
+  touch-action: none;
+  user-select: none;
+  filter: drop-shadow(0 12px 22px rgba(14, 77, 64, 0.24));
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
+}
+
+.heart-reveal-stage.is-unveiled {
+  animation: heartPop 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  filter: drop-shadow(0 14px 26px rgba(185, 154, 91, 0.38));
+}
+
+@keyframes heartPop {
+  0% { transform: scale(0.97); }
+  55% { transform: scale(1.035); }
+  100% { transform: scale(1); }
+}
+
+.heart-reveal-clip {
+  position: absolute;
+  inset: 0;
+  clip-path: url(#heart-clip);
+  -webkit-clip-path: url(#heart-clip);
+  background-color: #082F27;
+  background-image:
+    radial-gradient(circle at 50% 44%, rgba(25, 114, 94, 0.72) 0%, rgba(12, 69, 57, 0.88) 58%, rgba(6, 35, 29, 0.98) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Crect x='11' y='11' width='22' height='22' fill='none' stroke='%23B99A5B' stroke-width='0.9' opacity='0.24'/%3E%3Crect x='11' y='11' width='22' height='22' transform='rotate(45 22 22)' fill='none' stroke='%23D4B878' stroke-width='0.9' opacity='0.24'/%3E%3Ccircle cx='22' cy='22' r='2.5' fill='none' stroke='%23E7C3B5' stroke-width='0.7' opacity='0.24'/%3E%3C/svg%3E");
+  overflow: hidden;
+}
+
+.reveal-underlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24% 15% 24%;
+  text-align: center;
+  color: var(--ivory);
+}
+
+.reveal-eyebrow-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.reveal-line {
+  width: 18px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-bright), transparent);
+}
+
+.reveal-underlay__eyebrow {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--blush);
+}
+
+.reveal-underlay__date {
+  margin-top: 0.3rem;
+  font-family: var(--font-heading);
+  font-size: clamp(0.9rem, 3.4vw, 1.14rem);
+  line-height: 1.25;
+  color: var(--ivory-pure);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
+}
+
+.reveal-gem {
+  width: 6px;
+  height: 6px;
+  margin: 0.32rem auto 0.25rem;
+  transform: rotate(45deg);
+  background: var(--gold-bright);
+  box-shadow: 0 0 0 2px rgba(231, 195, 181, 0.28);
+}
+
+.reveal-underlay__hijri {
+  font-size: clamp(0.76rem, 2.8vw, 0.88rem);
+  color: #F3DFA8;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.heart-scratch-canvas {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  transition: opacity 0.45s ease;
+}
+
+.heart-scratch-canvas.is-revealed {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Luminous liquid-gold sheen & animated swipe spark cue before scratching */
+.heart-foil-glint {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    118deg,
+    transparent 30%,
+    rgba(255, 253, 245, 0.38) 49%,
+    rgba(255, 253, 245, 0.14) 55%,
+    transparent 70%
+  );
+  transform: translate3d(-120%, 0, 0);
+  animation: foilGlintSweep 3.2s ease-in-out infinite;
+  transition: opacity 0.25s ease;
+}
+
+.heart-swipe-guide {
+  position: absolute;
+  left: 50%;
+  bottom: 24%;
+  width: 112px;
+  height: 22px;
+  transform: translateX(-50%);
+  z-index: 2;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.heart-swipe-track {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  top: 50%;
+  height: 1.5px;
+  transform: translateY(-50%);
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, rgba(14, 77, 64, 0.45), transparent);
+}
+
+.heart-swipe-spark {
+  position: absolute;
+  top: 50%;
+  left: 8px;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 0 6px rgba(252, 249, 242, 0.85));
+  animation: swipeSparkSlide 2.2s ease-in-out infinite;
+}
+
+.heart-reveal-stage.is-interacting .heart-foil-glint,
+.heart-reveal-stage.is-interacting .heart-swipe-guide,
+.heart-reveal-stage.is-unveiled .heart-foil-glint,
+.heart-reveal-stage.is-unveiled .heart-swipe-guide {
+  opacity: 0;
+  animation: none;
+}
+
+@keyframes foilGlintSweep {
+  0%, 30% {
+    transform: translate3d(-120%, 0, 0);
+  }
+  75%, 100% {
+    transform: translate3d(125%, 0, 0);
+  }
+}
+
+@keyframes swipeSparkSlide {
+  0%, 100% {
+    left: 14px;
+    opacity: 0.4;
+    transform: translate(-50%, -50%) scale(0.85);
+  }
+  50% {
+    left: 98px;
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.08);
+  }
+}
+
+.heart-frame-svg {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Shimmering diagonal gold sheen across the emerald heart when unveiled */
+.heart-sheen {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 24%,
+    rgba(243, 223, 168, 0.34) 48%,
+    rgba(252, 249, 242, 0.42) 52%,
+    transparent 76%
+  );
+  transform: translate3d(-120%, 0, 0);
+  opacity: 0;
+}
+
+.heart-reveal-stage.is-unveiled .heart-sheen {
+  animation: heartSheenSweep 1.05s 0.12s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes heartSheenSweep {
+  0% {
+    transform: translate3d(-120%, 0, 0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(125%, 0, 0);
+    opacity: 0;
+  }
+}
+
+/* Lightweight GPU-only stardust & star sparkles during and after scratch */
+.heart-burst-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.sparkle-particle {
+  position: absolute;
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: sparkleFly var(--dur, 950ms) cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.sparkle-particle--star {
+  width: 12px;
+  height: 12px;
+  background: #F3DFA8;
+  clip-path: polygon(50% 0%, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0% 50%, 38% 38%);
+}
+
+.sparkle-particle--gem {
+  width: 8px;
+  height: 8px;
+  background: #E7C3B5;
+  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+}
+
+.sparkle-particle--dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #FCF9F2;
+  box-shadow: 0 0 6px rgba(243, 223, 168, 0.8);
+}
+
+@keyframes sparkleFly {
+  0% {
+    transform: translate3d(-50%, -50%, 0) scale(0.35) rotate(0deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(calc(-50% + var(--tx, 0px)), calc(-50% + var(--ty, -24px)), 0)
+      scale(0.15)
+      rotate(var(--rot, 90deg));
+    opacity: 0;
+  }
+}
+
+.reveal-fallback-btn {
+  margin-top: 0.95rem;
+}
+
+/* ==========================================================================
+   8. VENUE WITH MAP & GET DIRECTIONS
+   ========================================================================== */
+.venue-address {
+  margin: 0 0 1.1rem;
+  color: var(--ink-muted);
+  font-size: 0.96rem;
+}
+
+.venue-map-shell {
+  width: 100%;
+  margin-bottom: 1.15rem;
+  border: 1.5px solid var(--gold);
+  border-radius: 14px;
+  overflow: hidden;
+  background: #e9e4d6;
+  box-shadow: 0 8px 20px rgba(9, 54, 45, 0.12);
+}
+
+.venue-pin-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+  padding: 0.55rem 0.85rem;
+  background: linear-gradient(180deg, #0E4D40 0%, #09362D 100%);
+  border-bottom: 1px solid rgba(212, 184, 120, 0.55);
+  color: var(--ivory-pure);
+  text-align: left;
+}
+
+.venue-pin-bar__left {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.venue-pin-bar__icon {
+  flex-shrink: 0;
+}
+
+.venue-pin-bar__name {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ivory-pure);
+  line-height: 1.25;
+}
+
+.venue-pin-bar__coords {
+  padding: 0.14rem 0.52rem;
+  border: 1px solid rgba(212, 184, 120, 0.55);
+  border-radius: 999px;
+  background: rgba(248, 244, 233, 0.08);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: #F3DFA8;
+  white-space: nowrap;
+}
+
+.venue-map-frame {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  background: #e9e4d6;
+}
+
+.venue-map-iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.venue-map-fallback {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1rem;
+  color: var(--ink-muted);
+  font-size: 0.9rem;
+}
+
+/* ==========================================================================
+   CLOSING DUA & PARALLEL BOTTOM ACTIONS
+   ========================================================================== */
+.closing-ornament {
+  margin-bottom: 0.55rem;
+}
+
+.dua-tamil-title {
+  margin: 0 0 0.55rem;
+  font-family: "Noto Sans Tamil", var(--font-body);
+  font-size: clamp(0.84rem, 3.1vw, 0.96rem);
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--gold-bright);
+}
+
+.dua-translit-ta {
+  margin: 0.65rem auto 0.25rem;
+  max-width: 48ch;
+  font-family: "Noto Sans Tamil", var(--font-body);
+  font-size: clamp(0.84rem, 3vw, 0.95rem);
+  line-height: 1.65;
+  color: var(--ivory-pure);
+}
+
+.dua-translit-en {
+  margin: 0 auto;
+  max-width: 48ch;
+  font-size: 0.88rem;
+  font-style: italic;
+  color: var(--blush);
+}
+
+.dua-meaning-block {
+  margin: 1rem auto 0;
+  padding-top: 0.85rem;
+  max-width: 52ch;
+  border-top: 1px solid rgba(185, 154, 91, 0.35);
+}
+
+.dua-meaning-label {
+  margin: 0 0 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+}
+
+.dua-meaning-ta {
+  margin: 0 auto 0.5rem;
+  font-family: "Noto Sans Tamil", var(--font-body);
+  font-size: clamp(0.84rem, 3vw, 0.94rem);
+  line-height: 1.75;
+  color: var(--ivory);
+}
+
+.closing-dua-translation {
+  margin: 0 auto;
+  max-width: 48ch;
+  font-size: 0.9rem;
+  font-style: italic;
+  color: var(--blush);
+}
+
+.actions-footer {
+  padding-top: 0.25rem;
+}
+
+.closing-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+.closing-actions .btn-gold,
+.closing-actions .btn-ivory {
+  width: 100%;
+  padding: 0.65rem 0.6rem;
+  font-size: clamp(0.75rem, 3.1vw, 0.9rem);
+  white-space: nowrap;
+}
+
+/* Buttons */
+.btn-emerald,
+.btn-gold,
+.btn-ivory,
+.btn-outline-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.7rem 1.25rem;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-emerald {
+  border: 1.5px solid var(--emerald);
+  background: var(--emerald);
+  color: var(--ivory);
+}
+
+.btn-emerald:hover,
+.btn-emerald:focus-visible {
+  background: var(--emerald-soft);
+}
+
+.btn-gold {
+  border: 1.5px solid var(--gold);
+  background: var(--gold);
+  color: var(--emerald-deep);
+}
+
+.btn-gold:hover,
+.btn-gold:focus-visible {
+  background: var(--gold-bright);
+}
+
+.btn-ivory {
+  border: 1.5px solid var(--ivory);
+  background: var(--ivory);
+  color: var(--emerald-deep);
+}
+
+.btn-ivory:hover,
+.btn-ivory:focus-visible {
+  background: var(--blush);
+  border-color: var(--blush);
+}
+
+.btn-outline-gold {
+  border: 1.5px solid var(--gold);
+  background: transparent;
+  color: var(--emerald);
+}
+
+.btn-outline-gold:hover,
+.btn-outline-gold:focus-visible {
+  background: rgba(185, 154, 91, 0.14);
+}
+
+.btn-emerald:active,
+.btn-gold:active,
+.btn-ivory:active,
+.btn-outline-gold:active {
+  transform: scale(0.98);
+}
+
+/* ==========================================================================
+   Responsive Breakpoints (Tablet & Desktop)
+   ========================================================================== */
+@media (min-width: 560px) {
+  .invite-main {
+    padding: 0 1.25rem 3.5rem;
+  }
+
+  .pointed-card {
+    padding: 2.35rem 2rem 2.2rem;
+  }
+
+  .couple-card {
+    padding-top: 3rem;
+  }
+
+  .countdown-grid {
+    gap: 0.8rem;
+  }
+
+  .closing-actions {
+    gap: 0.85rem;
+  }
+}
+
+@media (min-width: 680px) {
+  .events-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .venue-map-frame {
+    height: 260px;
+  }
+}
+
+/* ==========================================================================
+   Reduced Motion Preference
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .arch-door,
+  .opening-overlay,
+  .opening-center,
+  .heart-scratch-canvas,
+  .heart-reveal-stage,
+  .heart-sheen,
+  .heart-foil-glint,
+  .heart-swipe-spark,
+  .sparkle-particle,
+  .opening-cta,
+  .opening-cta__shine::before,
+  .opening-cta::after,
+  .opening-cta__arrow,
+  .mute-btn {
+    transition: none !important;
+    animation: none !important;
+  }
+}
